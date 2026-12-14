@@ -39,7 +39,15 @@
   h1 { font-size: 1.65rem; margin-top: 14px; letter-spacing: 0.2px; }
   .handle { color: var(--green); font-family: Consolas, "Courier New", monospace; margin-top: 3px; font-size: 0.98rem; }
   .tagline { color: var(--muted); margin-top: 8px; font-size: 0.92rem; letter-spacing: 0.4px; }
-  .tagline b { color: var(--text); font-weight: 600; }
+  .tagline b { font-weight: 700; }
+  .tagline .w1 { color: #00ff78; text-shadow: 0 0 8px rgba(0,255,120,.55); }
+  .tagline .w2 { color: #22d3ee; text-shadow: 0 0 8px rgba(34,211,238,.55); }
+  .tagline .w3 { color: #fbbf24; text-shadow: 0 0 8px rgba(251,191,36,.55); }
+  .tagline .w4 { color: #f472b6; text-shadow: 0 0 8px rgba(244,114,182,.55); }
+  .tagline .grpA { animation: strobeA 1.6s ease-in-out infinite; }
+  .tagline .grpB { animation: strobeB 1.6s ease-in-out infinite; }
+  @keyframes strobeA { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+  @keyframes strobeB { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
 
   .card {
     background: var(--card);
@@ -96,7 +104,7 @@
       <img class="avatar" src="avatar.jpg" alt="Rodrigo Silva">
       <h1>Rodrigo Silva</h1>
       <div class="handle">@sombra0869</div>
-      <p class="tagline"><b>Cyber</b> • <b>IA</b> • <b>Dados</b> • Tecnologia</p>
+      <p class="tagline"><b class="w1 grpA">Cyber</b> • <b class="w2 grpB">IA</b> • <b class="w3 grpA">Dados</b> • <b class="w4 grpB">Tecnologia</b></p>
     </header>
 
     <!-- TUTORIA -->
