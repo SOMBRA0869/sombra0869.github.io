@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BF Soluções Agrícola — Pulverização e Controle de Pragas | Ji-Paraná–RO</title>
+<meta name="description" content="Pulverização e controle de pragas agrícolas em Ji-Paraná e região. Você informa cultura, hectares e data — a BF agenda, aplica e entrega o registro por talhão.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --noite:#07130C;
+    --console:#0C2417;
+    --console-2:#0A1D12;
+    --papel:#F2F0E4;
+    --papel-2:#E8E4D2;
+    --lima:#C9F24E;
+    --lima-dim:#A8D92E;
+    --musgo:#5E7263;
+    --musgo-claro:#93A894;
+    --linha-clara:rgba(7,19,12,.14);
+    --linha-escura:rgba(242,240,228,.13);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  em,i{font-style:normal}
+  html{scroll-behavior:smooth}
+  body{font-family:"Archivo",system-ui,sans-serif;background:var(--papel);color:var(--noite);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  .mono{font-family:"IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.18em;font-size:.7rem;font-weight:500}
+  .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+  .rv.on{opacity:1;transform:none}
+
+  /* ---------- header ---------- */
+  header{position:fixed;inset:0 0 auto 0;z-index:60;background:rgba(7,19,12,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--linha-escura)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:66px}
+  .wordmark{color:var(--papel);text-decoration:none;font-weight:900;font-size:1.3rem;letter-spacing:-.02em;line-height:1;text-transform:uppercase}
+  .wordmark b{color:var(--lima);font-weight:900}
+  .wordmark small{display:block;font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:.58rem;letter-spacing:.3em;color:var(--musgo-claro);margin-top:4px}
+  .nav .mono{color:var(--musgo-claro);display:none}
+  @media(min-width:760px){.nav .mono{display:block}}
+  .cta-mini{background:var(--lima);color:var(--noite);text-decoration:none;font-weight:800;font-size:.82rem;text-transform:uppercase;letter-spacing:.06em;padding:11px 20px;border-radius:4px}
+  .cta-mini:hover{background:var(--lima-dim)}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;background:var(--noite);color:var(--papel);padding:170px 0 0;overflow:hidden}
+  .hero-grid{position:absolute;inset:0;pointer-events:none;
+    background:
+      linear-gradient(rgba(201,242,78,.05) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(201,242,78,.05) 1px,transparent 1px);
+    background-size:88px 88px;
+    mask-image:radial-gradient(900px 620px at 30% 20%,#000 30%,transparent 78%);
+    -webkit-mask-image:radial-gradient(900px 620px at 30% 20%,#000 30%,transparent 78%)}
+  .hero-glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(760px 420px at 88% -6%,rgba(201,242,78,.16),transparent 60%),radial-gradient(600px 500px at -8% 108%,rgba(18,52,32,.9),transparent 60%)}
+  .talhao{position:absolute;border:1px solid rgba(201,242,78,.28);border-radius:3px;padding:8px 10px;font-family:"IBM Plex Mono",monospace;font-size:.6rem;letter-spacing:.14em;color:rgba(201,242,78,.75);text-transform:uppercase;display:none}
+  @media(min-width:900px){.talhao{display:block}}
+  .t1{top:120px;right:6%;width:190px;height:104px}
+  .t2{top:262px;right:19%;width:132px;height:78px;border-color:rgba(242,240,228,.18);color:rgba(242,240,228,.45)}
+  .t3{top:392px;right:5%;width:150px;height:88px}
+  .hero .wrap{position:relative;z-index:2}
+  .hero .mono{color:var(--lima)}
+  .hero h1{font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:.98;font-size:clamp(2.7rem,7.4vw,5.6rem);margin:26px 0 28px;max-width:12ch}
+  .hero h1 .hl{color:var(--lima)}
+  .hero h1 .ol{color:transparent;-webkit-text-stroke:2px var(--papel)}
+  .hero p.lead{max-width:54ch;font-size:clamp(1rem,1.7vw,1.18rem);color:rgba(242,240,228,.8);font-weight:500}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px}
+  .btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;text-transform:uppercase;letter-spacing:.05em;font-size:.9rem;padding:17px 28px;border-radius:4px;transition:transform .15s ease,background .15s ease}
+  .btn:active{transform:scale(.98)}
+  .btn-lima{background:var(--lima);color:var(--noite)}
+  .btn-lima:hover{background:var(--lima-dim)}
+  .btn-linha{border:1px solid rgba(242,240,228,.4);color:var(--papel)}
+  .btn-linha:hover{border-color:var(--lima);color:var(--lima)}
+  .hero-strip{position:relative;z-index:2;margin-top:74px;border-top:1px solid var(--linha-escura);overflow:hidden;white-space:nowrap}
+  .hero-strip .track{display:inline-block;padding:15px 0;animation:marq 30s linear infinite;font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(242,240,228,.55)}
+  .hero-strip .track b{color:var(--lima);font-weight:600}
+  @keyframes marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* ---------- seções ---------- */
+  section{padding:104px 0}
+  .sec-tag{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+  .sec-tag .mono{color:var(--musgo)}
+  .sec-tag::after{content:"";flex:1;height:1px;background:var(--linha-clara)}
+  h2{font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:1.02;font-size:clamp(1.9rem,4.4vw,3.1rem);max-width:16ch}
+  .sec-sub{color:var(--musgo);max-width:56ch;margin-top:16px;font-size:1.02rem}
+
+  /* serviços — linhas editoriais */
+  .svc{margin-top:56px;border-bottom:1px solid var(--linha-clara)}
+  .svc-row{display:grid;grid-template-columns:86px 1fr;gap:8px 26px;padding:34px 6px;border-top:1px solid var(--linha-clara);transition:background .2s ease}
+  .svc-row:hover{background:rgba(7,19,12,.035)}
+  .svc-row .idx{font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--musgo);padding-top:10px}
+  .svc-row h3{font-weight:800;text-transform:uppercase;letter-spacing:-.01em;font-size:clamp(1.35rem,2.8vw,2rem);line-height:1.05}
+  .svc-row p{grid-column:2;color:var(--musgo);max-width:58ch;margin-top:8px}
+  .svc-row .tag{grid-column:2;font-family:"IBM Plex Mono",monospace;font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--noite);margin-top:12px}
+  .svc-row .tag b{background:var(--lima);padding:3px 8px;border-radius:3px;font-weight:600}
+  @media(max-width:560px){.svc-row{grid-template-columns:52px 1fr}.svc-row p,.svc-row .tag{grid-column:2}}
+
+  /* passos */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:56px;border:1px solid var(--linha-clara)}
+  .step{padding:30px 24px 34px;border-left:1px solid var(--linha-clara)}
+  .step:first-child{border-left:0}
+  .step .n{font-weight:900;font-size:2.6rem;line-height:1;color:transparent;-webkit-text-stroke:1.6px var(--noite)}
+  .step h3{font-weight:800;text-transform:uppercase;font-size:.98rem;letter-spacing:.02em;margin:16px 0 8px}
+  .step p{color:var(--musgo);font-size:.92rem}
+  @media(max-width:900px){.steps{grid-template-columns:1fr 1fr}.step:nth-child(3){border-left:0}.step{border-top:1px solid var(--linha-clara)}.step:nth-child(-n+2){border-top:0}}
+  @media(max-width:520px){.steps{grid-template-columns:1fr}.step{border-left:0;border-top:1px solid var(--linha-clara)}.step:nth-child(2){border-top:1px solid var(--linha-clara)}}
+
+  /* ---------- dashboard console ---------- */
+  .dash-sec{background:var(--noite);color:var(--papel)}
+  .dash-sec .sec-tag .mono{color:var(--lima)}
+  .dash-sec .sec-tag::after{background:var(--linha-escura)}
+  .dash-sec .sec-sub{color:rgba(242,240,228,.6)}
+  .console{margin-top:52px;background:var(--console-2);border:1px solid var(--linha-escura);border-radius:10px;overflow:hidden}
+  .console-bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding:16px 22px;border-bottom:1px solid var(--linha-escura);font-family:"IBM Plex Mono",monospace;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(242,240,228,.55)}
+  .console-bar b{color:var(--lima);font-weight:600}
+  .console-body{display:grid;grid-template-columns:1.25fr 1fr;gap:0}
+  .mapa{padding:26px;border-right:1px solid var(--linha-escura)}
+  .mapa .mono{color:rgba(242,240,228,.5);margin-bottom:16px;display:block}
+  .plots{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:64px;gap:6px}
+  .plot{border:1px solid rgba(201,242,78,.35);border-radius:4px;padding:7px 8px;font-family:"IBM Plex Mono",monospace;font-size:.56rem;letter-spacing:.08em;color:rgba(242,240,228,.75);text-transform:uppercase;display:flex;flex-direction:column;justify-content:space-between}
+  .plot b{color:var(--lima);font-weight:600;font-size:.66rem}
+  .plot.dim{border-color:rgba(242,240,228,.16);color:rgba(242,240,228,.45)}
+  .plot.dim b{color:rgba(242,240,228,.6)}
+  .p-soja{grid-column:span 3;grid-row:span 2}
+  .p-milho{grid-column:span 3}
+  .p-pasto{grid-column:span 2;grid-row:span 2}
+  .p-cafe{grid-column:span 1;grid-row:span 2}
+  .p-milho2{grid-column:span 3}
+  .dados{padding:26px}
+  .kpi{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:15px 0;border-bottom:1px dashed rgba(242,240,228,.16)}
+  .kpi:first-child{padding-top:2px}
+  .kpi .v{font-weight:900;font-size:1.9rem;letter-spacing:-.02em;color:var(--papel)}
+  .kpi .v small{font-size:.95rem;color:var(--lima);font-weight:800}
+  .kpi .l{font-family:"IBM Plex Mono",monospace;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(242,240,228,.55);text-align:right}
+  .mini-bars{margin-top:22px;display:grid;gap:13px}
+  .mb{display:grid;grid-template-columns:74px 1fr 58px;gap:12px;align-items:center;font-family:"IBM Plex Mono",monospace;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(242,240,228,.7)}
+  .mb .tr{height:8px;background:rgba(242,240,228,.1);border-radius:2px;overflow:hidden}
+  .mb .fl{height:100%;width:0;background:var(--lima);transition:width 1.1s ease .15s}
+  .mb output{text-align:right;color:var(--papel)}
+  .dash-note{padding:16px 22px;border-top:1px solid var(--linha-escura);font-size:.78rem;color:rgba(242,240,228,.45)}
+  @media(max-width:860px){.console-body{grid-template-columns:1fr}.mapa{border-right:0;border-bottom:1px solid var(--linha-escura)}}
+
+  /* ---------- operação / fatos ---------- */
+  .fatos{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:52px;border-top:2px solid var(--noite)}
+  .fato{padding:26px 26px 6px 0}
+  .fato .mono{color:var(--musgo)}
+  .fato h3{font-weight:800;font-size:1.15rem;text-transform:uppercase;margin:10px 0 8px;letter-spacing:-.01em}
+  .fato p{color:var(--musgo);font-size:.95rem;max-width:30ch}
+  @media(max-width:760px){.fatos{grid-template-columns:1fr}}
+
+  /* ---------- CTA / formulário ---------- */
+  .cta-sec{background:var(--papel-2)}
+  .cta-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:start}
+  @media(max-width:900px){.cta-grid{grid-template-columns:1fr}}
+  .cta-side .mono{color:var(--musgo)}
+  .cta-side h2{margin:14px 0 16px}
+  .cta-side p{color:var(--musgo);max-width:46ch}
+  .cta-list{list-style:none;margin-top:28px;display:grid;gap:0}
+  .cta-list li{display:flex;gap:14px;align-items:baseline;padding:13px 0;border-top:1px solid var(--linha-clara);font-weight:600;font-size:.95rem}
+  .cta-list li span{font-family:"IBM Plex Mono",monospace;font-size:.66rem;color:var(--musgo)}
+  form{background:var(--noite);border-radius:10px;padding:30px;display:grid;gap:16px}
+  form .mono{color:var(--lima);margin-bottom:2px}
+  label{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:rgba(242,240,228,.85)}
+  input,select,textarea{width:100%;margin-top:7px;padding:13px 14px;border:1px solid rgba(242,240,228,.25);border-radius:5px;background:var(--console);font:inherit;font-size:.95rem;font-weight:500;color:var(--papel);text-transform:none;letter-spacing:0}
+  input::placeholder,textarea::placeholder{color:rgba(242,240,228,.35)}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--lima);outline-offset:1px;border-color:transparent}
+  select option{color:var(--noite)}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:520px){.form-row{grid-template-columns:1fr}}
+  button[type=submit]{background:var(--lima);color:var(--noite);border:0;padding:17px 22px;border-radius:5px;font:inherit;font-weight:900;text-transform:uppercase;letter-spacing:.05em;cursor:pointer}
+  button[type=submit]:hover{background:var(--lima-dim)}
+  .form-ok{display:none;background:rgba(201,242,78,.12);border:1px solid var(--lima);border-radius:6px;padding:16px;font-size:.92rem;color:var(--papel)}
+
+  footer{background:var(--noite);color:rgba(242,240,228,.55);padding:46px 0;border-top:1px solid var(--linha-escura)}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
+  footer .wordmark{font-size:1.05rem}
+  footer .mono{color:rgba(242,240,228,.4)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="wordmark" href="#">BF<b>.</b> Soluções Agrícola<small>Ji-Paraná · Rondônia</small></a>
+    <span class="mono">Pulverização · Controle de pragas</span>
+    <a class="cta-mini" href="#agendar">Agendar aplicação</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="talhao t1">T-04 · Soja<br>62 ha · Janela aberta</div>
+  <div class="talhao t2">T-07 · Milho<br>38 ha</div>
+  <div class="talhao t3">T-11 · Pastagem<br>Em agenda</div>
+  <div class="wrap">
+    <p class="mono rv">Ji-Paraná · RO — Pulverização e controle de pragas agrícolas</p>
+    <h1 class="rv">A janela é curta. A aplicação é <span class="hl">precisa.</span></h1>
+    <p class="lead rv">Você informa a cultura, os hectares e a data. A BF Soluções Agrícola confere produto e dose, executa na janela certa e entrega o registro de cada talhão aplicado. Sem perder safra por falta de agenda.</p>
+    <div class="hero-actions rv">
+      <a class="btn btn-lima" href="#agendar">Agendar minha aplicação</a>
+      <a class="btn btn-linha" href="#operacao">Ver a operação</a>
+    </div>
+  </div>
+  <div class="hero-strip" aria-hidden="true">
+    <span class="track">Pulverização agrícola <b>·</b> Controle de pragas <b>·</b> Herbicida — Inseticida — Fungicida <b>·</b> Ji-Paraná e região <b>·</b> Registro por talhão <b>·</b> Pulverização agrícola <b>·</b> Controle de pragas <b>·</b> Herbicida — Inseticida — Fungicida <b>·</b> Ji-Paraná e região <b>·</b> Registro por talhão <b>·</b>&nbsp;</span>
+  </div>
+</div>
+
+<!-- SERVIÇOS -->
+<section id="servicos">
+  <div class="wrap">
+    <div class="sec-tag rv"><span class="mono">01 / Serviços</span></div>
+    <h2 class="rv">Aplicação medida em hectare, não em promessa</h2>
+    <p class="sec-sub rv">Cada serviço sai com produto, dose e talhão definidos antes da máquina entrar na área.</p>
+
+    <div class="svc rv">
+      <article class="svc-row">
+        <span class="idx">S—01</span>
+        <h3>Pulverização agrícola</h3>
+        <p>Herbicidas, inseticidas e fungicidas aplicados com cobertura uniforme e dose certa por hectare, respeitando o estágio da cultura e a janela ideal de cada produto.</p>
+        <span class="tag"><b>Por hectare</b></span>
+      </article>
+      <article class="svc-row">
+        <span class="idx">S—02</span>
+        <h3>Controle de pragas</h3>
+        <p>Manejo direcionado ao alvo encontrado na área: produto e momento de aplicação definidos pelo tipo de infestação, sem desperdiçar insumo nem perder produtividade.</p>
+        <span class="tag"><b>Alvo definido</b></span>
+      </article>
+      <article class="svc-row">
+        <span class="idx">S—03</span>
+        <h3>Relatório por talhão</h3>
+        <p>No fim de cada serviço, o registro completo: área aplicada em hectares, produto utilizado, data e talhão. O histórico da sua safra, aplicação por aplicação.</p>
+        <span class="tag"><b>Registro entregue</b></span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-tag rv"><span class="mono">02 / Como funciona</span></div>
+    <h2 class="rv">Do pedido ao talhão aplicado</h2>
+    <div class="steps rv">
+      <div class="step"><div class="n">01</div><h3>Você pede</h3><p>Preenche o agendamento com cultura, hectares, localidade e a data que a lavoura pede.</p></div>
+      <div class="step"><div class="n">02</div><h3>A BF confere</h3><p>Produto, dose e janela são conferidos e o agendamento é confirmado com você.</p></div>
+      <div class="step"><div class="n">03</div><h3>Aplica na janela</h3><p>A operação é executada na data combinada, talhão por talhão, com registro de cada um.</p></div>
+      <div class="step"><div class="n">04</div><h3>Você recebe</h3><p>Hectares aplicados, produto e data — o relatório da aplicação na sua mão.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- DASHBOARD -->
+<section class="dash-sec" id="operacao">
+  <div class="wrap">
+    <div class="sec-tag rv"><span class="mono">03 / Painel da safra</span></div>
+    <h2 class="rv">Sua safra, talhão por talhão</h2>
+    <p class="sec-sub rv">Quem contrata a BF acompanha a operação em números. Este é o modelo de painel que organiza aplicações e áreas ao longo da safra.</p>
+
+    <div class="console rv">
+      <div class="console-bar"><span><b>BF</b> · Console da safra</span><span>Áreas aplicadas — visão do produtor</span></div>
+      <div class="console-body">
+        <div class="mapa">
+          <span class="mono">Mapa de talhões · safra atual</span>
+          <div class="plots">
+            <div class="plot p-soja"><span>T-04 · Soja</span><b>520 ha</b></div>
+            <div class="plot p-milho"><span>T-07 · Milho</span><b>368 ha</b></div>
+            <div class="plot dim p-cafe"><span>T-09 · Café</span><b>111 ha</b></div>
+            <div class="plot p-pasto"><span>T-11 · Pastagem</span><b>241 ha</b></div>
+            <div class="plot dim p-milho2"><span>T-13 · Milho safrinha</span><b>Em agenda</b></div>
+          </div>
+        </div>
+        <div class="dados">
+          <div class="kpi"><span class="v">1.240<small> ha</small></span><span class="l">Aplicados<br>na safra</span></div>
+          <div class="kpi"><span class="v">38</span><span class="l">Aplicações<br>concluídas</span></div>
+          <div class="kpi"><span class="v">96<small>%</small></span><span class="l">Dentro da<br>janela ideal</span></div>
+          <div class="mini-bars">
+            <div class="mb"><span>Soja</span><div class="tr"><div class="fl" data-w="82%"></div></div><output>520 ha</output></div>
+            <div class="mb"><span>Milho</span><div class="tr"><div class="fl" data-w="58%"></div></div><output>368 ha</output></div>
+            <div class="mb"><span>Pastagem</span><div class="tr"><div class="fl" data-w="38%"></div></div><output>241 ha</output></div>
+            <div class="mb"><span>Café</span><div class="tr"><div class="fl" data-w="18%"></div></div><output>111 ha</output></div>
+          </div>
+        </div>
+      </div>
+      <p class="dash-note">Painel demonstrativo do modelo de relatório entregue ao cliente — valores ilustrativos.</p>
+    </div>
+  </div>
+</section>
+
+<!-- OPERAÇÃO / FATOS -->
+<section>
+  <div class="wrap">
+    <div class="sec-tag rv"><span class="mono">04 / A operação</span></div>
+    <h2 class="rv">Empresa nova. Operação direta.</h2>
+    <div class="fatos rv">
+      <div class="fato">
+        <span class="mono">Base</span>
+        <h3>Ji-Paraná — RO</h3>
+        <p>Sede em Ji-Paraná, no bairro Jorge Teixeira de Oliveira, atendendo produtores da região.</p>
+      </div>
+      <div class="fato">
+        <span class="mono">Desde</span>
+        <h3>Novembro de 2026</h3>
+        <p>BF Soluções &amp; Serviços LTDA, ativa desde 05/11/2026, especializada em pulverização e controle de pragas agrícolas.</p>
+      </div>
+      <div class="fato">
+        <span class="mono">Modelo</span>
+        <h3>Agenda com quem executa</h3>
+        <p>Sem intermediário: quem agenda com você é quem organiza e executa a aplicação na sua área.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA / AGENDAMENTO -->
+<section class="cta-sec" id="agendar" style="padding-top:104px">
+  <div class="wrap cta-grid">
+    <div class="cta-side rv">
+      <span class="mono">05 / Agendamento</span>
+      <h2>Reserve sua janela antes dela fechar</h2>
+      <p>Na época da praga e da doença, a agenda de aplicação da região enche rápido. Quem agenda antes, aplica na janela certa.</p>
+      <ul class="cta-list">
+        <li><span>01</span>Retorno da equipe para confirmar data e produto</li>
+        <li><span>02</span>Orçamento por hectare, sem compromisso</li>
+        <li><span>03</span>Relatório completo da área aplicada ao final</li>
+      </ul>
+    </div>
+    <form id="form-agenda" class="rv">
+      <span class="mono">Solicitar agendamento</span>
+      <div class="form-row">
+        <label>Seu nome<input type="text" name="nome" required placeholder="Nome completo"></label>
+        <label>Telefone / WhatsApp<input type="tel" name="telefone" required placeholder="(69) 9 ____-____"></label>
+      </div>
+      <div class="form-row">
+        <label>Cultura
+          <select name="cultura" required>
+            <option value="">Selecione…</option><option>Soja</option><option>Milho</option><option>Pastagem</option><option>Café</option><option>Outra</option>
+          </select></label>
+        <label>Área (hectares)<input type="number" name="hectares" min="1" required placeholder="Ex.: 80"></label>
+      </div>
+      <div class="form-row">
+        <label>Localidade / município<input type="text" name="localidade" required placeholder="Ex.: Ji-Paraná, Linha 94"></label>
+        <label>Data desejada<input type="date" name="data"></label>
+      </div>
+      <label>O que precisa aplicar?<textarea name="mensagem" rows="3" placeholder="Ex.: herbicida pós-emergente na soja, infestação de buva…"></textarea></label>
+      <button type="submit">Solicitar agendamento</button>
+      <div class="form-ok" id="form-ok">Recebido. Seu pedido foi registrado e a equipe da BF Soluções Agrícola retorna para confirmar data e orçamento.</div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="wordmark" href="#">BF<b>.</b> Soluções Agrícola</a>
+    <span class="mono">Pulverização e controle de pragas — Ji-Paraná · RO</span>
+  </div>
+</footer>
+
+<script>
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        e.target.classList.add('on');
+        e.target.querySelectorAll('.fl').forEach(function(f){ f.style.width = f.dataset.w; });
+        io.unobserve(e.target);
+      }
+    });
+  },{threshold:.12});
+  document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+
+  document.getElementById('form-agenda').addEventListener('submit', function(e){
+    e.preventDefault();
+    document.getElementById('form-ok').style.display = 'block';
+    this.querySelector('button[type=submit]').textContent = 'Pedido enviado';
+  });
+</script>
+</body>
+</html>
